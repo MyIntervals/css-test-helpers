@@ -7,7 +7,7 @@ differences.
 E.g. (in a selector) `p > a` is equivalent to `p>a` but `p a` is not equivalent
 to `pa`.
 
-More details will be added here IDC.
+More details will be added here in due course.
 
 ## Maintainers
 
