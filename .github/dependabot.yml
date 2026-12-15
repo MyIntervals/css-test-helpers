@@ -26,6 +26,6 @@ updates:
       versioning-strategy: "increase"
       commit-message:
           prefix: "[Dependabot] "
-      milestone: 14
+      milestone: 1
       cooldown:
         default-days: 7
