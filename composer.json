@@ -1,12 +1,12 @@
 {
     "name": "pelago/css-test-helpers",
-    "description": "Unit test helpers to validate functionally-equivalent CSS",
+    "description": "PHPUnit test helpers to validate functionally-equivalent CSS",
     "license": "MIT",
     "type": "library",
     "keywords": [
-        "parser",
         "css",
-        "stylesheet"
+        "phpunit",
+        "testing"
     ],
     "authors": [
         {
