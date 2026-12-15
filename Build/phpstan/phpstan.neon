@@ -13,8 +13,12 @@ parameters:
     - %currentWorkingDirectory%/src/
     - %currentWorkingDirectory%/tests/
 
-  # As this project is a library, we cannot trust callers to adhere to the PHPDoc type annotations.
-  treatPhpDocTypesAsCertain: false
+  # This poject is a library used internally to aid testing in
+  # `pelago/emogrifier` and `sabberworm/php-css-parser`.
+  # Of course, you are welcome to use it if it may help you.
+  # The licence is MIT.
+  # We trust our own callers to adhere to the PHPDoc type annotations:
+  treatPhpDocTypesAsCertain: true
 
   type_perfect:
     no_mixed_property: true
