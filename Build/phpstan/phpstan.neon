@@ -1,0 +1,38 @@
+includes:
+    - phpstan-baseline.neon
+
+parameters:
+  phpVersion:
+    min: 70200
+    max: 80600
+
+  level: 6
+
+  paths:
+    - %currentWorkingDirectory%/bin/
+    - %currentWorkingDirectory%/src/
+    - %currentWorkingDirectory%/tests/
+
+  # This poject is a library used internally to aid testing in
+  # `pelago/emogrifier` and `sabberworm/php-css-parser`.
+  # Of course, you are welcome to use it if it may help you.
+  # The licence is MIT.
+  # We trust our own callers to adhere to the PHPDoc type annotations:
+  treatPhpDocTypesAsCertain: true
+
+  type_perfect:
+    no_mixed_property: true
+    no_mixed_caller: true
+    null_over_false: true
+    narrow_param: false
+    narrow_return: false
+
+  type_coverage:
+    # Native types for class constants are only available in PHP >= 8.3.0:
+    # https://www.php.net/manual/en/language.oop5.constants.php
+    constant: 0
+    param: 100
+    # Native types for class constants are only available in PHP >= 7.4.0:
+    # https://www.php.net/manual/en/language.types.declarations.php
+    property: 0
+    return: 100
