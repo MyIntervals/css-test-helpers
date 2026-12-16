@@ -9,7 +9,6 @@ parameters:
   level: 6
 
   paths:
-    - %currentWorkingDirectory%/bin/
     - %currentWorkingDirectory%/src/
     - %currentWorkingDirectory%/tests/
 
