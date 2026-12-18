@@ -10,6 +10,8 @@ Please also have a look at our
 
 ### Added
 
+- Add CSS assertion methods (#17)
+
 ### Changed
 
 ### Deprecated
