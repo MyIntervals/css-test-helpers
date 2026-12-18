@@ -35,6 +35,16 @@
         "thecodingmachine/phpstan-safe-rule": "1.2.0 || 1.5.0",
         "tomasvotruba/type-coverage": "1.0.0 || 2.5.1"
     },
+    "autoload": {
+        "psr-4": {
+            "Pelago\\CssTestHelpers\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Pelago\\CssTestHelpers\\Tests\\": "tests/"
+        }
+    },
     "config": {
         "allow-plugins": {
             "phpstan/extension-installer": true
