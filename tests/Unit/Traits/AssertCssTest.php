@@ -151,6 +151,7 @@ final class AssertCssTest extends TestCase
     {
         $subject = self::isEquivalentCss('');
 
+        // @phpstan-ignore staticMethod.alreadyNarrowedType
         self::assertInstanceOf(Constraint::class, $subject);
     }
 
@@ -185,6 +186,7 @@ final class AssertCssTest extends TestCase
     {
         $subject = self::stringContainsCss('foo');
 
+        // @phpstan-ignore staticMethod.alreadyNarrowedType
         self::assertInstanceOf(Constraint::class, $subject);
     }
 
@@ -219,6 +221,7 @@ final class AssertCssTest extends TestCase
     {
         $subject = self::stringContainsCssCount(0, 'foo');
 
+        // @phpstan-ignore staticMethod.alreadyNarrowedType
         self::assertInstanceOf(Constraint::class, $subject);
     }
 
