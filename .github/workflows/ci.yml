@@ -68,7 +68,30 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
+        phpunit-version: [ '8.5', '9.6', '10.5', '11.5' ]
         php-version: [ '7.2', '7.3', '7.4', '8.0', '8.1', '8.2', '8.3', '8.4', '8.5', '8.6' ]
+        composer-dependencies: [ 'lowest', 'highest' ]
+        exclude:
+          - phpunit-version: '9.6'
+            php-version: '7.2'
+          - phpunit-version: '10.5'
+            php-version: '7.2'
+          - phpunit-version: '10.5'
+            php-version: '7.3'
+          - phpunit-version: '10.5'
+            php-version: '7.4'
+          - phpunit-version: '10.5'
+            php-version: '8.0'
+          - phpunit-version: '11.5'
+            php-version: '7.2'
+          - phpunit-version: '11.5'
+            php-version: '7.3'
+          - phpunit-version: '11.5'
+            php-version: '7.4'
+          - phpunit-version: '11.5'
+            php-version: '8.0'
+          - phpunit-version: '11.5'
+            php-version: '8.1'
 
     steps:
       - name: Checkout
@@ -91,14 +114,24 @@ jobs:
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/.cache/composer
-          key: php${{ matrix.php-version }}-composer-${{ hashFiles('**/composer.json') }}
+          key: php${{ matrix.php-version }}-${{ matrix.phpunit-version }}-${{ matrix.composer-dependencies }}-composer-${{ hashFiles('**/composer.json') }}
           restore-keys: |
-            php${{ matrix.php-version }}-composer-
+            php${{ matrix.php-version }}-${{ matrix.phpunit-version }}-${{ matrix.composer-dependencies }}-composer-
 
-      - name: Install Composer dependencies
+      - name: Add PHPUnit
         run: |
-          composer update --with-dependencies --no-progress;
-          composer show;
+          composer req --dev --no-update --with-dependencies --no-progress phpunit/phpunit:^${{ matrix.phpunit-version }};
+
+      - name: Install lowest dependencies with composer
+        if: "matrix.composer-dependencies == 'lowest'"
+        run: |
+          composer update --no-ansi --no-interaction --no-progress --with-dependencies --prefer-lowest
+          composer show
+      - name: Install highest dependencies with composer
+        if: "matrix.composer-dependencies == 'highest'"
+        run: |
+          composer update --no-ansi --no-interaction --no-progress --with-dependencies
+          composer show
 
       - name: Run Tests
         run: composer check:tests:unit
