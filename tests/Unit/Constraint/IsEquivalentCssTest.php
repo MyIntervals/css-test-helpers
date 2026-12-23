@@ -60,9 +60,9 @@ final class IsEquivalentCssTest extends TestCase
     /**
      * @return array<non-empty-string, array{0: non-empty-string, 1: non-empty-string}>
      */
-    public function provideNonEquivalentCss(): array
+    public static function provideNonEquivalentCss(): array
     {
-        $datasets = $this->provideCssNeedleNotFoundInHaystack() + $this->provideCssNeedleFoundInLargerHaystack();
+        $datasets = self::provideCssNeedleNotFoundInHaystack() + self::provideCssNeedleFoundInLargerHaystack();
 
         $transposedDatasets = [];
         foreach ($datasets as $description => $dataset) {

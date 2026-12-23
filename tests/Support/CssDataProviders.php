@@ -17,15 +17,15 @@ trait CssDataProviders
     /**
      * @return \IteratorAggregate<non-empty-string, array{0: non-empty-string, 1: non-empty-string}>
      */
-    public function provideEquivalentCss(): \IteratorAggregate
+    public static function provideEquivalentCss(): \IteratorAggregate
     {
-        return DataProvider::join($this->provideEquivalentCompleteCss(), $this->provideEquivalentCssComponents());
+        return DataProvider::join(self::provideEquivalentCompleteCss(), self::provideEquivalentCssComponents());
     }
 
     /**
      * @return DataProvider<non-empty-string, array{0: non-empty-string, 1: non-empty-string}>
      */
-    public function provideEquivalentCompleteCss(): DataProvider
+    public static function provideEquivalentCompleteCss(): DataProvider
     {
         $datasetsWithAtMediaRuleSelectorListAndPropertyDeclaration = self::crossDatasetWithItself([
             'unminified CSS with `@media` rule, selector list, and property declaration'
@@ -84,7 +84,7 @@ trait CssDataProviders
     /**
      * @return DataProvider<non-empty-string, array{0: non-empty-string, 1: non-empty-string}>
      */
-    public function provideEquivalentCssComponents(): DataProvider
+    public static function provideEquivalentCssComponents(): DataProvider
     {
         $datasetsWithPropertyDeclaration = self::crossDatasetWithItself([
             'property declaration' => ['color: green;'],
@@ -139,11 +139,11 @@ trait CssDataProviders
     /**
      * @return array<non-empty-string, array{0: non-empty-string, 1: non-empty-string}>
      */
-    public function provideEquivalentCssInStyleTags(): array
+    public static function provideEquivalentCssInStyleTags(): array
     {
         $datasets = [];
 
-        foreach ($this->provideEquivalentCompleteCss() as $description => $dataset) {
+        foreach (self::provideEquivalentCompleteCss() as $description => $dataset) {
             $datasets[$description . ' in <style> tag'] = [
                 '<style>' . $dataset[0] . '</style>',
                 '<style>' . $dataset[1] . '</style>',
@@ -156,7 +156,7 @@ trait CssDataProviders
     /**
      * @return array<non-empty-string, array{0: non-empty-string, 1: non-empty-string}>
      */
-    public function provideCssNeedleFoundInLargerHaystack(): array
+    public static function provideCssNeedleFoundInLargerHaystack(): array
     {
         return [
             'needle at start of haystack' => ['p { color: green; }', 'p { color: green; } a { color: blue; }'],
@@ -171,7 +171,7 @@ trait CssDataProviders
     /**
      * @return array<non-empty-string, array{0: non-empty-string, 1: non-empty-string}>
      */
-    public function provideCssNeedleNotFoundInHaystack(): array
+    public static function provideCssNeedleNotFoundInHaystack(): array
     {
         return [
             'CSS part with "{" not in CSS' => ['p {', 'body { color: green; }'],
