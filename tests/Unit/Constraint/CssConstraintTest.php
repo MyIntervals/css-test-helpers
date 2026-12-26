@@ -46,7 +46,7 @@ final class CssConstraintTest extends TestCase
     /**
      * @return array<non-empty-string, array{0: non-empty-string, 1: string}>
      */
-    public function contentWithOptionalWhitespaceDataProvider(): array
+    public static function contentWithOptionalWhitespaceDataProvider(): array
     {
         return [
             '"{" alone' => ['{', ''],
@@ -100,7 +100,7 @@ final class CssConstraintTest extends TestCase
     /**
      * @return array<non-empty-string, array{0: non-empty-string}>
      */
-    public function styleTagDataProvider(): array
+    public static function styleTagDataProvider(): array
     {
         return [
             'without space after' => ['<style>a'],
@@ -128,7 +128,7 @@ final class CssConstraintTest extends TestCase
     /**
      * @return array<non-empty-string, array{0: non-empty-string}>
      */
-    public function provideWhitespaceBetweenWords(): array
+    public static function provideWhitespaceBetweenWords(): array
     {
         return [
             'one space' => ['a b'],

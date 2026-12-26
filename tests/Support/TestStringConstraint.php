@@ -26,7 +26,7 @@ trait TestStringConstraint
     /**
      * @return array<non-empty-string, array{0: NonString}>
      */
-    public function provideNonString(): array
+    public static function provideNonString(): array
     {
         return [
             'bool' => [false],

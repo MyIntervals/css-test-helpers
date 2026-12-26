@@ -105,7 +105,7 @@ final class AssertCssTest extends TestCase
     /**
      * @return array<non-empty-string, array{0: int<0, max>, 1: non-empty-string, 2: non-empty-string}>
      */
-    public function providePassingCssCountData(): array
+    public static function providePassingCssCountData(): array
     {
         return [
             'not finding needle when asked not to' => [0, 'a', 'b'],
@@ -133,7 +133,7 @@ final class AssertCssTest extends TestCase
     /**
      * @return array<non-empty-string, array{0: int<0, max>, 1: non-empty-string, 2: non-empty-string}>
      */
-    public function provideFailingCssCountData(): array
+    public static function provideFailingCssCountData(): array
     {
         return [
             'expecting none but finding some' => [0, 'a', 'a'],
