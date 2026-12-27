@@ -1,4 +1,4 @@
-# CSS Test Helpers
+# CSS Test Helpers for PHPUnit
 
 [![License](https://poser.pugx.org/pelago/css-test-helpers/license.svg)](https://packagist.org/packages/pelago/css-test-helpers)
 [![Build Status](https://github.com/MyIntervals/css-test-helpers/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/MyIntervals/css-test-helpers/actions)
