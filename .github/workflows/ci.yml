@@ -151,7 +151,6 @@ jobs:
           - composer:normalize
           - php:cs-fixer
           - php:sniff
-          - php:stan
           - php:rector
         phpunit-version: [ '8.5' ]
         php-version: [ '8.3' ]
@@ -205,3 +204,61 @@ jobs:
 
       - name: Run Command
         run: composer check:${{ matrix.command }}
+
+  phpstan:
+    name: PHPStan
+
+    runs-on: ubuntu-26.04
+
+    needs: [ php-lint ]
+
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - phpunit-version: '8.5'
+            php-version: '8.3'
+            composer-dependencies: 'highest'
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install PHP
+        uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
+        with:
+          php-version: ${{ matrix.php-version }}
+          ini-file: development
+          tools: "composer:v2, phive"
+          coverage: none
+
+      - name: Show the Composer configuration
+        run: composer config --global --list
+
+      - name: Cache dependencies installed with composer
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/composer
+          key: php${{ matrix.php-version }}-${{ matrix.phpunit-version }}-${{ matrix.composer-dependencies }}-composer-${{ hashFiles('**/composer.json') }}
+          restore-keys: |
+            php${{ matrix.php-version }}-${{ matrix.phpunit-version }}-${{ matrix.composer-dependencies }}-composer-
+
+      - name: Add PHPUnit
+        run: |
+          composer req --dev --no-update --with-dependencies --no-progress phpunit/phpunit:^${{ matrix.phpunit-version }};
+
+      - name: Install lowest dependencies with composer
+        if: "matrix.composer-dependencies == 'lowest'"
+        run: |
+          composer update --no-ansi --no-interaction --no-progress --with-dependencies --prefer-lowest
+          composer show
+      - name: Install highest dependencies with composer
+        if: "matrix.composer-dependencies == 'highest'"
+        run: |
+          composer update --no-ansi --no-interaction --no-progress --with-dependencies
+          composer show
+
+      - name: Run Command
+        run: composer check:php:stan
