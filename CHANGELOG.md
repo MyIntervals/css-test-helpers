@@ -10,9 +10,6 @@ Please also have a look at our
 
 ### Added
 
-- Add support for PHPUnit 9.6 (#52)
-- Add CSS assertion methods (#17)
-
 ### Changed
 
 ### Deprecated
@@ -20,3 +17,10 @@ Please also have a look at our
 ### Removed
 
 ### Fixed
+
+## 1.0.0: First public release
+
+### Added
+
+- Add support for PHPUnit 9.6 (#52)
+- Add CSS assertion methods (#17)
