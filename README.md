@@ -1,7 +1,7 @@
 # CSS Test Helpers
 
-[![License](https://img.shields.io/github/license/MyIntervals/css-test-helpers)](https://packagist.org/packages/pelago/css-test-helpers)
-[![GitHub CI Status](https://github.com/MyIntervals/css-test-helpers/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/MyIntervals/css-test-helpers/actions)
+[![License](https://poser.pugx.org/pelago/css-test-helpers/license.svg)](https://packagist.org/packages/pelago/css-test-helpers)
+[![Build Status](https://github.com/MyIntervals/css-test-helpers/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/MyIntervals/css-test-helpers/actions)
 [![Coverage Status](https://coveralls.io/repos/github/MyIntervals/css-test-helpers/badge.svg?branch=main)](https://coveralls.io/github/MyIntervals/css-test-helpers?branch=main)
 
 This library provides functionality to assist with unit tests asserting that
