@@ -24,8 +24,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        phpunit-version: [ '8.5' ]
-        php-version: [ '7.4' ]
+        phpunit-version: [ '9.6' ]
+        php-version: [ '8.6' ]
         composer-dependencies: [ 'highest' ]
 
     steps:
