@@ -10,6 +10,7 @@ Please also have a look at our
 
 ### Added
 
+- Add support for PHPUnit 9.6 (#52)
 - Add CSS assertion methods (#17)
 
 ### Changed
