@@ -93,6 +93,18 @@ jobs:
           - phpunit-version: '8.5'
             php-version: '8.6'
             composer-dependencies: 'highest'
+          - phpunit-version: '9.6'
+            php-version: '7.3'
+            composer-dependencies: 'lowest'
+          - phpunit-version: '9.6'
+            php-version: '7.3'
+            composer-dependencies: 'highest'
+          - phpunit-version: '9.6'
+            php-version: '8.6'
+            composer-dependencies: 'lowest'
+          - phpunit-version: '9.6'
+            php-version: '8.6'
+            composer-dependencies: 'highest'
 
     steps:
       - name: Checkout
@@ -215,10 +227,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - phpunit-version: '8.5'
-            php-version: '8.3'
-            composer-dependencies: 'highest'
+        phpunit-version: [ '8.5', '9.6' ]
+        php-version: [ '8.3' ]
+        composer-dependencies: [ 'highest' ]
 
     steps:
       - name: Checkout
