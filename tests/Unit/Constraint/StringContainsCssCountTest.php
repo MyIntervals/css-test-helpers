@@ -24,6 +24,18 @@ final class StringContainsCssCountTest extends TestCase
 
     /**
      * @test
+     */
+    public function toStringReturnsDescriptionOfCssCount(): void
+    {
+        $subject = new StringContainsCssCount(2, 'a');
+
+        $result = $subject->toString();
+
+        self::assertSame('contains exactly 2 occurrence(s) of CSS `a`', $result);
+    }
+
+    /**
+     * @test
      *
      * @param non-empty-string $needle
      * @param non-empty-string $haystack
