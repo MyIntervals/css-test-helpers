@@ -24,6 +24,18 @@ final class StringContainsCssTest extends TestCase
 
     /**
      * @test
+     */
+    public function toStringReturnsDescriptionOfCssToFind(): void
+    {
+        $subject = new StringContainsCss('a');
+
+        $result = $subject->toString();
+
+        self::assertSame('contains CSS `a` (using regex `/a/`)', $result);
+    }
+
+    /**
+     * @test
      *
      * @param non-empty-string $needle
      * @param non-empty-string $haystack

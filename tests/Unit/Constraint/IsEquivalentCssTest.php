@@ -24,6 +24,18 @@ final class IsEquivalentCssTest extends TestCase
 
     /**
      * @test
+     */
+    public function toStringReturnsDescriptionOfExpectedCss(): void
+    {
+        $subject = new IsEquivalentCss('a');
+
+        $result = $subject->toString();
+
+        self::assertSame('equals CSS `a`', $result);
+    }
+
+    /**
+     * @test
      *
      * @param non-empty-string $css
      * @param non-empty-string $otherCss
