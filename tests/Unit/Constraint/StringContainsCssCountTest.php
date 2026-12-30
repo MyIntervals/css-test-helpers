@@ -10,7 +10,7 @@ use Pelago\CssTestHelpers\Tests\Support\TestStringConstraint;
 use PHPUnit\Framework\TestCase;
 
 /**
- * @covers \Pelago\CssTestHelpers\Constraint\StringContainsCss
+ * @covers \Pelago\CssTestHelpers\Constraint\StringContainsCssCount
  */
 final class StringContainsCssCountTest extends TestCase
 {
